@@ -1,0 +1,22 @@
+[project]
+name = "serverless-url-shortener"
+version = "1.0.0"
+description = "URL shortener on API Gateway, Lambda and DynamoDB"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/shortener/repository.py" = ["BLE001"]
+"src/shortener/app.py" = ["BLE001"]
